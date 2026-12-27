@@ -6,7 +6,7 @@ const GOOGLE_TAG_MANAGER = process.env.GOOGLE_TAG_MANAGER;
 export default defineConfig({
   title: "Rahul Rumalla",
   description:
-    "CEO at Safe | Builder | Writer on Web3 infrastructure and self-custody",
+    "CEO of Safe Labs | Chair, Strategy Committee, Safe Ecosystem Foundation | Writer on Web3 infrastructure and self-custody",
   head: [
     [
       "link",
@@ -35,7 +35,7 @@ export default defineConfig({
       {
         name: "description",
         content:
-          "Rahul Rumalla - CEO at Safe, building infrastructure for digital ownership and self-custody in Web3",
+          "Rahul Rumalla - CEO of Safe Labs and Chair of the Strategy Committee at the Safe Ecosystem Foundation, building infrastructure for digital ownership and self-custody in Web3",
       },
     ],
     [
@@ -50,7 +50,7 @@ export default defineConfig({
       {
         property: "og:description",
         content:
-          "CEO at Safe | Builder | Writer on Web3 infrastructure and self-custody",
+          "CEO of Safe Labs | Chair, Strategy Committee, Safe Ecosystem Foundation | Writer on Web3 infrastructure and self-custody",
       },
     ],
     [

@@ -21,6 +21,16 @@ The project is rooted in cypherpunk values of self-sovereignty, user control, an
 
 </div>
 
+<div class="company-section current">
+
+### Safe Ecosystem Foundation
+
+<span class="role-badge">Chair, Strategy Committee</span> <span class="years">2026 - Present</span>
+
+The <a href="https://safefoundation.org" target="_blank">Safe Ecosystem Foundation</a> is the Swiss non-profit that develops Safe's open-source technology and supports the ecosystem building on it. I chair its Strategy Committee, working on long-term direction beyond my role at Safe Labs.
+
+</div>
+
 # Previously
 
 <div class="company-section">
