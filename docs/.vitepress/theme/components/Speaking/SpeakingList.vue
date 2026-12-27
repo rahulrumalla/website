@@ -205,7 +205,7 @@ const getVideoTypeName = (type) => {
   border-radius: var(--radius-sm);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
-  cursor: pointer;
+  cursor: pointer !important; /* !important overrides CursorTrail */
   transition: all 0.2s;
   font-size: var(--font-size-sm);
 }
