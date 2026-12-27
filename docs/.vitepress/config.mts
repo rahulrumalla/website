@@ -1,7 +1,5 @@
 import { defineConfig } from "vitepress";
 
-const GOOGLE_TAG_MANAGER = process.env.GOOGLE_TAG_MANAGER;
-
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "Rahul Rumalla",
@@ -52,21 +50,6 @@ export default defineConfig({
         content:
           "CEO of Safe Labs | Chair, Strategy Committee, Safe Ecosystem Foundation | Writer on Web3 infrastructure and self-custody",
       },
-    ],
-    [
-      "script",
-      {
-        async: "",
-        src: `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_MANAGER}`,
-      },
-    ],
-    [
-      "script",
-      {},
-      `window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${GOOGLE_TAG_MANAGER}');`,
     ],
   ],
   themeConfig: {
