@@ -7,14 +7,10 @@ Built with [VitePress](https://vitepress.dev) and deployed to GitHub Pages.
 ## Quick Start
 
 ```bash
-# 1. Setup environment
-cp .env.example .env
-# Edit .env and add your GOOGLE_TAG_MANAGER value
-
-# 2. Install dependencies
+# 1. Install dependencies
 yarn
 
-# 3. Start development server
+# 2. Start development server
 yarn docs:dev
 ```
 
@@ -50,8 +46,6 @@ docs/
 
 Automatic deployment to GitHub Pages via GitHub Actions on push to `main` branch.
 
-**Required GitHub Secret:** `GOOGLE_TAG_MANAGER`
-
 See [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) for details.
 
 ## Tech Stack
@@ -61,7 +55,7 @@ See [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) for details
 - **Node Version:** 18+
 - **Hosting:** GitHub Pages
 - **CI/CD:** GitHub Actions
-- **Analytics:** Google Tag Manager
+- **Analytics:** Plausible (cookie-free)
 
 ## License
 

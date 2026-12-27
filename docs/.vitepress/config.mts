@@ -1,6 +1,23 @@
-import { defineConfig } from "vitepress";
+import { defineConfig, type HeadConfig } from "vitepress";
 
-const GOOGLE_TAG_MANAGER = process.env.GOOGLE_TAG_MANAGER;
+// The "pa-..." name from the Plausible site snippet. It is public, not a secret.
+// Analytics stay off while this is empty.
+const PLAUSIBLE_SCRIPT = "";
+
+const analytics: HeadConfig[] = PLAUSIBLE_SCRIPT
+  ? [
+      [
+        "script",
+        { async: "", src: `https://plausible.io/js/${PLAUSIBLE_SCRIPT}.js` },
+      ],
+      [
+        "script",
+        {},
+        `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+plausible.init()`,
+      ],
+    ]
+  : [];
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -53,21 +70,7 @@ export default defineConfig({
           "CEO of Safe Labs | Chair, Strategy Committee, Safe Ecosystem Foundation | Writer on Web3 infrastructure and self-custody",
       },
     ],
-    [
-      "script",
-      {
-        async: "",
-        src: `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_MANAGER}`,
-      },
-    ],
-    [
-      "script",
-      {},
-      `window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${GOOGLE_TAG_MANAGER}');`,
-    ],
+    ...analytics,
   ],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
