@@ -95,9 +95,8 @@ const formatDate = (isoDate) =>
 }
 
 .post-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-width: 100%;
+  max-height: 480px; /* Never cropped, because some images contain text */
   border-radius: 12px;
   box-shadow:
     var(--shadow-lg),
