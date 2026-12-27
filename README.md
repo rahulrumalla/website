@@ -55,7 +55,6 @@ See [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) for details
 - **Node Version:** 18+
 - **Hosting:** GitHub Pages
 - **CI/CD:** GitHub Actions
-- **Analytics:** Plausible (cookie-free)
 
 ## License
 

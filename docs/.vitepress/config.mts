@@ -1,23 +1,4 @@
-import { defineConfig, type HeadConfig } from "vitepress";
-
-// The "pa-..." name from the Plausible site snippet. It is public, not a secret.
-// Analytics stay off while this is empty.
-const PLAUSIBLE_SCRIPT = "";
-
-const analytics: HeadConfig[] = PLAUSIBLE_SCRIPT
-  ? [
-      [
-        "script",
-        { async: "", src: `https://plausible.io/js/${PLAUSIBLE_SCRIPT}.js` },
-      ],
-      [
-        "script",
-        {},
-        `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-plausible.init()`,
-      ],
-    ]
-  : [];
+import { defineConfig } from "vitepress";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -70,7 +51,6 @@ export default defineConfig({
           "CEO of Safe Labs | Chair, Strategy Committee, Safe Ecosystem Foundation | Writer on Web3 infrastructure and self-custody",
       },
     ],
-    ...analytics,
   ],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
