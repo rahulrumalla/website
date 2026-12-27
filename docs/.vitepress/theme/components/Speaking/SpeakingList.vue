@@ -82,14 +82,14 @@ const getVideoTypeName = (type) => {
       <details
         v-for="talk in group.talks"
         :key="talk.id"
-        class="talk-entry"
+        class="entry"
         @toggle="onToggle(talk.id, $event)"
       >
-        <summary class="talk-summary">
+        <summary class="entry-summary">
           <div>
-            <h3>{{ talk.title }}</h3>
+            <h3 class="entry-title">{{ talk.title }}</h3>
 
-            <div class="talk-meta">
+            <div class="entry-meta">
               <span class="event">{{ talk.event }}</span>
               <span v-if="talk.location" class="location">{{ talk.location }}</span>
               <time>{{ talk.date }}</time>
@@ -101,7 +101,7 @@ const getVideoTypeName = (type) => {
           </svg>
         </summary>
 
-        <div class="talk-content">
+        <div class="entry-content">
           <p v-if="talk.description" class="description">
             {{ talk.description }}
           </p>
@@ -168,7 +168,7 @@ const getVideoTypeName = (type) => {
               :href="link.url"
               target="_blank"
               rel="noopener"
-              class="talk-link"
+              class="entry-link"
             >
               {{ link.label }} →
             </a>
@@ -184,6 +184,8 @@ const getVideoTypeName = (type) => {
     </section>
   </div>
 </template>
+
+<style scoped src="../entries.css"></style>
 
 <style scoped>
 .speaking-list {
@@ -219,101 +221,6 @@ const getVideoTypeName = (type) => {
   background: var(--vp-c-brand-1);
   color: white;
   border-color: var(--vp-c-brand-1);
-}
-
-.year-group {
-  padding-bottom: 3rem;
-}
-
-.year-heading {
-  margin: 0;
-  padding: 0 0 0.75rem;
-  border-top: none;
-  border-bottom: 1px solid var(--vp-c-divider);
-  font-size: var(--font-size-2xl);
-  color: var(--vp-c-brand-1);
-}
-
-.talk-entry {
-  margin: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.talk-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-  padding: 1.25rem 0;
-  cursor: pointer !important; /* !important overrides CursorTrail */
-  list-style: none;
-}
-
-/* Ensure all children show the pointer cursor too */
-.talk-summary * {
-  cursor: pointer !important;
-}
-
-.talk-summary::-webkit-details-marker {
-  display: none;
-}
-
-.talk-summary:focus-visible {
-  outline: 3px solid var(--vp-c-brand-1);
-  outline-offset: 4px;
-}
-
-.talk-summary h3 {
-  margin: 0 0 0.5rem;
-  font-size: var(--font-size-xl);
-  letter-spacing: var(--letter-spacing-normal);
-  transition: color 0.2s;
-}
-
-.talk-summary:hover h3,
-.talk-summary:hover .chevron {
-  color: var(--vp-c-brand-1);
-}
-
-.chevron {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  color: var(--vp-c-text-2);
-  transition:
-    transform 0.2s,
-    color 0.2s;
-}
-
-.talk-entry[open] .chevron {
-  transform: rotate(180deg);
-}
-
-.talk-content {
-  padding-bottom: 2rem;
-}
-
-.talk-content > :first-child {
-  margin-top: 0;
-}
-
-.talk-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  color: var(--vp-c-text-2);
-  font-size: var(--font-size-sm);
-}
-
-.talk-meta span:not(:last-child)::after {
-  content: "•";
-  margin-left: 0.5rem;
-}
-
-.description {
-  margin: 1.5rem 0;
-  line-height: var(--line-height-normal);
 }
 
 .video {
@@ -499,29 +406,6 @@ const getVideoTypeName = (type) => {
   outline-offset: 4px;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin: 1.5rem 0;
-}
-
-.talk-link {
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--vp-c-brand-1);
-  border-radius: var(--radius-sm);
-  color: var(--vp-c-brand-1);
-  text-decoration: none;
-  transition: all 0.2s;
-  font-size: var(--font-size-sm);
-  cursor: pointer !important;
-}
-
-.talk-link:hover {
-  background: var(--vp-c-brand-1);
-  color: white;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -540,10 +424,6 @@ const getVideoTypeName = (type) => {
 @media (max-width: 768px) {
   .speaking-list {
     padding: 0;
-  }
-
-  .talk-summary h3 {
-    font-size: var(--font-size-lg);
   }
 
   .filters {

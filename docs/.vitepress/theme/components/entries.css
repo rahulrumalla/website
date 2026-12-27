@@ -1,0 +1,126 @@
+/* Year groups and collapsible entries, shared by Speaking and Writing */
+
+.year-group {
+  padding-bottom: 3rem;
+}
+
+.year-heading {
+  margin: 0;
+  padding: 0 0 0.75rem;
+  border-top: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: var(--font-size-2xl);
+  color: var(--vp-c-brand-1);
+}
+
+.entry {
+  margin: 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.entry-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem 0;
+  cursor: pointer !important; /* !important overrides CursorTrail */
+  list-style: none;
+}
+
+/* Ensure all children show the pointer cursor too */
+.entry-summary * {
+  cursor: pointer !important;
+}
+
+.entry-summary::-webkit-details-marker {
+  display: none;
+}
+
+.entry-summary:focus-visible {
+  outline: 3px solid var(--vp-c-brand-1);
+  outline-offset: 4px;
+}
+
+.entry-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--font-size-xl);
+  line-height: 28px;
+  letter-spacing: var(--letter-spacing-normal);
+  transition: color 0.2s;
+}
+
+.entry-summary:hover .entry-title,
+.entry-summary:hover .chevron {
+  color: var(--vp-c-brand-1);
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--vp-c-text-2);
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+.entry[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.entry-content {
+  padding-bottom: 2rem;
+}
+
+.entry-content > :first-child {
+  margin-top: 0;
+}
+
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--vp-c-text-2);
+  font-size: var(--font-size-sm);
+}
+
+.entry-meta span:not(:last-child)::after {
+  content: "•";
+  margin-left: 0.5rem;
+}
+
+.description {
+  margin: 1.5rem 0;
+  line-height: var(--line-height-normal);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.entry-link {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: var(--radius-sm);
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transition: all 0.2s;
+  font-size: var(--font-size-sm);
+  cursor: pointer !important;
+}
+
+.entry-link:hover {
+  background: var(--vp-c-brand-1);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .entry-title {
+    font-size: var(--font-size-lg);
+  }
+}
