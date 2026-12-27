@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
 
+  # Lets the daily rebuild reuse this workflow
+  workflow_call:
+    secrets:
+      GOOGLE_TAG_MANAGER:
+        required: false
+
   # Allows running this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -39,6 +45,8 @@ jobs:
         run: yarn docs:build
         env:
           GOOGLE_TAG_MANAGER: ${{ secrets.GOOGLE_TAG_MANAGER }}
+          # If Substack is down, fail the daily run and keep the current site
+          REQUIRE_SUBSTACK_FEED: ${{ github.event_name == 'schedule' }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

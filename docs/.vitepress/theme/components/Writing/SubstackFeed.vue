@@ -1,68 +1,19 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { data as posts } from "../../../data/substack.data";
 
-const posts = ref([]);
-const loading = ref(true);
-const error = ref(null);
-
-// Parse RSS XML using DOMParser
-function parseRSSFeed(xmlText) {
-  const parser = new DOMParser();
-  const xml = parser.parseFromString(xmlText, "text/xml");
-
-  const items = xml.querySelectorAll("item");
-
-  return Array.from(items)
-    .slice(0, 10)
-    .map((item) => {
-      const title = item.querySelector("title")?.textContent || "";
-      const link = item.querySelector("link")?.textContent || "";
-      const pubDate = item.querySelector("pubDate")?.textContent || "";
-      const description = item.querySelector("description")?.textContent || "";
-
-      // Extract image URL from enclosure tag
-      const enclosure = item.querySelector("enclosure");
-      const imageUrl = enclosure?.getAttribute("url") || null;
-
-      // Extract text excerpt (remove HTML tags)
-      const excerpt =
-        description.replace(/<[^>]*>/g, "").substring(0, 400) + "...";
-
-      return {
-        title,
-        link,
-        pubDate,
-        isoDate: new Date(pubDate).toISOString(),
-        excerpt,
-        imageUrl,
-      };
-    });
-}
-
-onMounted(async () => {
-  try {
-    const proxyUrl = "https://api.allorigins.win/raw?url=";
-    const rssUrl = encodeURIComponent("https://rahulrumalla.substack.com/feed");
-    const response = await fetch(proxyUrl + rssUrl);
-
-    if (!response.ok) throw new Error("Failed to fetch RSS feed");
-
-    const xmlText = await response.text();
-    posts.value = parseRSSFeed(xmlText);
-  } catch (e) {
-    console.error("RSS fetch error:", e);
-    error.value = "Unable to load posts. Visit Substack directly.";
-  } finally {
-    loading.value = false;
-  }
-});
+// Fixed time zone, so the built page and the browser show the same date.
+const formatDate = (isoDate) =>
+  new Date(isoDate).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 </script>
 
 <template>
   <div class="substack-feed">
-    <div v-if="loading" class="loading">Loading posts...</div>
-    <div v-else-if="error" class="error">{{ error }}</div>
-    <div v-else class="posts-grid">
+    <div class="posts-grid">
       <a
         v-for="post in posts"
         :key="post.link"
@@ -101,13 +52,7 @@ onMounted(async () => {
 
         <article class="post-content">
           <h3>{{ post.title }}</h3>
-          <time>{{
-            new Date(post.isoDate).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })
-          }}</time>
+          <time :datetime="post.isoDate">{{ formatDate(post.isoDate) }}</time>
           <p class="excerpt">{{ post.excerpt }}</p>
         </article>
       </a>
@@ -129,18 +74,6 @@ onMounted(async () => {
   max-width: 900px;
   margin: 0 auto;
   padding: 0;
-}
-
-.loading,
-.error {
-  padding: 2rem;
-  text-align: center;
-  color: var(--vp-c-text-2);
-  font-size: var(--font-size-sm);
-}
-
-.error {
-  color: var(--vp-c-danger-1);
 }
 
 .posts-grid {
