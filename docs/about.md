@@ -25,4 +25,6 @@ How do we give people real control over valuable digital assets without requirin
 
 Today, I'm CEO of <span class="key-term">Safe Labs</span>, building core self-custody infrastructure for the onchain economy. My focus is on translating cryptographic primitives into products that are secure by default, operationally resilient, and usable by real organizations and real people.
 
+I also chair the Strategy Committee of the <span class="key-term">Safe Ecosystem Foundation</span>, the Swiss non-profit behind Safe's open-source technology. Alongside running a company, that means working on the long-term direction of the wider ecosystem it is part of.
+
 </div>

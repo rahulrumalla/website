@@ -1,5 +1,99 @@
 [
   {
+    "id": "devcon-8-2026-offensive-ai",
+    "title": "Defending Multisigs from Offensive AI: Introducing Onchain Security Markets",
+    "event": "Devcon 8",
+    "location": "Mumbai, India",
+    "date": "2026-11-05",
+    "dateSort": "2026-11-05",
+    "description": "AI is making onchain attacks faster and cheaper, while transaction security still leans on opaque checkers and warnings. Using Safenet as a case study, this talk looks at how independent defenders can verify a transaction before it executes.",
+    "tags": ["safe", "security", "ethereum"],
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=MJhwB7mzhxM"
+      }
+    ],
+    "videoType": "youtube",
+    "videoId": "MJhwB7mzhxM"
+  },
+  {
+    "id": "devcon-8-2026-wallet-security",
+    "title": "Wallet Security: Past, Present & Future",
+    "event": "Devcon 8",
+    "location": "Mumbai, India",
+    "date": "2026-11-03",
+    "dateSort": "2026-11-03",
+    "description": "A panel with Elliot Friedman, Robert Macwha, Joaquin Pereyra and Michael Lewellen on how wallet security got here, where it is failing today, and what has to change next.",
+    "tags": ["safe", "security", "ethereum"],
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=rhb7yT8m2NY"
+      },
+      {
+        "label": "Archive",
+        "url": "https://archive.devcon.org/devcon8/wallet-security-past-present-and-future/"
+      }
+    ],
+    "videoType": "youtube",
+    "videoId": "rhb7yT8m2NY"
+  },
+  {
+    "id": "devcon-8-2026-marilyn100x",
+    "title": "Securing Onchain Treasuries",
+    "event": "Interview with Marilyn100x at Devcon 8",
+    "location": "Mumbai, India",
+    "date": "2026-11-03",
+    "dateSort": "2026-11-03",
+    "description": "A short interview on the security standard for large onchain treasuries, what institutions ask for, and simpler multi-device signing for everyday users.",
+    "tags": ["safe", "security"],
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=192vW9J4ieY"
+      }
+    ],
+    "videoType": "youtube",
+    "videoId": "192vW9J4ieY"
+  },
+  {
+    "id": "cypherpunk-congress-3-2026",
+    "title": "Wallet Privacy",
+    "event": "Ethereum Cypherpunk Congress 3",
+    "location": "Mumbai, India",
+    "date": "2026-11-02",
+    "dateSort": "2026-11-02",
+    "description": "A panel on where wallets leak information before a transaction even reaches the chain, why individuals and organizations need different kinds of privacy, and what wallets can do about it.",
+    "tags": ["privacy", "safe", "ethereum"],
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=o9vtIBghOFk"
+      }
+    ],
+    "videoType": "youtube",
+    "videoId": "o9vtIBghOFk"
+  },
+  {
+    "id": "dappcon-2026",
+    "title": "Beyond Multisig: Continuous Assurance for Onchain Teams",
+    "event": "DappCon 2026",
+    "location": "Berlin, Germany",
+    "date": "June 2026",
+    "dateSort": "2026-06-16",
+    "description": "Multisig gave crypto shared approval, and the next step is shared control. This talk covers what comes after multisig: who can approve, what should be limited or blocked, and what can act automatically within clear limits.",
+    "tags": ["safe", "security"],
+    "links": [
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/watch?v=DPw_dJNbQXU"
+      }
+    ],
+    "videoType": "youtube",
+    "videoId": "DPw_dJNbQXU"
+  },
+  {
     "id": "safecon-2025",
     "title": "Safe Labs: Building Enterprise Grade",
     "event": "SafeCon 2025",
@@ -57,8 +151,8 @@
     "id": "x-broadcast-2025",
     "title": "CoinTelegraph Chain Reaction Podcast Live on X",
     "event": "X Spaces",
-    "date": "2025",
-    "dateSort": "2025-12-31",
+    "date": "November 2025",
+    "dateSort": "2025-11-06",
     "tags": ["safe", "podcast"],
     "videoType": "x-broadcast",
     "videoUrl": "https://x.com/i/broadcasts/1YqKDNAQOrvJV",
