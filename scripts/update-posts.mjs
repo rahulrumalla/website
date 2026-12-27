@@ -1,24 +1,16 @@
-import { readFileSync } from "node:fs";
-import { defineLoader } from "vitepress";
-
-export interface Post {
-  title: string;
-  link: string;
-  isoDate: string;
-  excerpt: string;
-  imageUrl: string | null;
-}
-
-declare const data: Post[];
-export { data };
+// Saves the latest Substack posts for the Writing page. Run: yarn posts:update
+// This runs on your computer rather than in the site build, because Substack
+// refuses requests from GitHub's servers.
+import { writeFileSync } from "node:fs";
 
 const FEED_URL = "https://rahulrumalla.substack.com/feed";
 const POST_HOSTS = ["rahulrumalla.substack.com"];
 const IMAGE_HOSTS = ["substackcdn.com", "substack-post-media.s3.amazonaws.com"];
+const OUTPUT = new URL("../docs/.vitepress/data/posts.json", import.meta.url);
 const MAX_POSTS = 10;
 const MAX_EXCERPT = 400;
 
-const ENTITIES: Record<string, string> = {
+const ENTITIES = {
   amp: "&",
   lt: "<",
   gt: ">",
@@ -27,8 +19,8 @@ const ENTITIES: Record<string, string> = {
   nbsp: " ",
 };
 
-function decodeEntities(text: string): string {
-  return text.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (match, code: string) => {
+function decodeEntities(text) {
+  return text.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (match, code) => {
     if (code[0] !== "#") return ENTITIES[code.toLowerCase()] ?? match;
     const point = /^#x/i.test(code)
       ? parseInt(code.slice(2), 16)
@@ -37,14 +29,14 @@ function decodeEntities(text: string): string {
   });
 }
 
-function readTag(item: string, tag: string): string {
+function readTag(item, tag) {
   const raw = item.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))?.[1] ?? "";
   const text = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
   return decodeEntities(text.replace(/<[^>]*>/g, "")).trim();
 }
 
 // Only accept https links to hosts we expect, so a bad feed can't add others.
-function safeUrl(value: string, hosts: string[]): string | null {
+function safeUrl(value, hosts) {
   try {
     const url = new URL(value);
     return url.protocol === "https:" && hosts.includes(url.host)
@@ -55,8 +47,8 @@ function safeUrl(value: string, hosts: string[]): string | null {
   }
 }
 
-function parseFeed(xml: string): Post[] {
-  const posts: Post[] = [];
+function parseFeed(xml) {
+  const posts = [];
   for (const [, item] of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
     const title = readTag(item, "title");
     const link = safeUrl(readTag(item, "link"), POST_HOSTS);
@@ -79,24 +71,10 @@ function parseFeed(xml: string): Post[] {
   return posts.slice(0, MAX_POSTS);
 }
 
-export default defineLoader({
-  async load(): Promise<Post[]> {
-    try {
-      const response = await fetch(FEED_URL, {
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const posts = parseFeed(await response.text());
-      if (posts.length === 0) throw new Error("no valid posts in the feed");
-      console.log(`Loaded ${posts.length} posts from Substack.`);
-      return posts;
-    } catch (error) {
-      // The daily rebuild sets this. Failing there keeps the published site.
-      if (process.env.REQUIRE_SUBSTACK_FEED === "true") throw error;
-      console.warn(`Substack feed unavailable, using saved posts: ${error}`);
-      return JSON.parse(
-        readFileSync(new URL("./substack-fallback.json", import.meta.url), "utf8"),
-      );
-    }
-  },
-});
+const response = await fetch(FEED_URL, { signal: AbortSignal.timeout(15_000) });
+if (!response.ok) throw new Error(`Substack returned HTTP ${response.status}`);
+const posts = parseFeed(await response.text());
+if (posts.length === 0) throw new Error("No valid posts found in the feed");
+
+writeFileSync(OUTPUT, JSON.stringify(posts, null, 2) + "\n");
+console.log(`Saved ${posts.length} posts. Latest: ${posts[0].title}`);

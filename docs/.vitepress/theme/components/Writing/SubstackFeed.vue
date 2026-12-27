@@ -1,5 +1,5 @@
 <script setup>
-import { data as posts } from "../../../data/substack.data";
+import posts from "../../../data/posts.json";
 
 // Fixed time zone, so the built page and the browser show the same date.
 const formatDate = (isoDate) =>
