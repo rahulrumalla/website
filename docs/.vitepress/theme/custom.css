@@ -219,6 +219,20 @@ h3 {
   max-width: 320px;
 }
 
+/* Let the hero text column shrink so it never runs under the portrait */
+@media (min-width: 960px) {
+  .VPHero.has-image .main {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .VPHero.has-image .image {
+    flex-shrink: 0;
+    flex-basis: 320px;
+    margin-left: 64px;
+  }
+}
+
 /* Homepage - Visual Refinement */
 
 .home-intro {
