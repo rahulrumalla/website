@@ -58,6 +58,7 @@ export default defineConfig({
       { text: "Home", link: "/" },
       { text: "About", link: "/about" },
       { text: "Current focus", link: "/now" },
+      { text: "Projects", link: "/projects" },
       { text: "Writing", link: "/writing" },
       { text: "Speaking", link: "/speaking" },
       { text: "Contact", link: "/contact" },

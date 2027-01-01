@@ -408,3 +408,33 @@ h3 {
 .VPNavBarMenuLink.active::after {
   width: 100%;
 }
+
+/* Projects page: the design system's entry */
+.project {
+  margin-top: var(--space-32);
+  padding-bottom: var(--space-24);
+  border-bottom: 1px solid var(--line);
+}
+
+.vp-doc .project h3 {
+  margin: 0 0 var(--space-8);
+}
+
+.vp-doc .project-meta {
+  margin: 0 0 var(--space-16);
+  color: var(--muted);
+  font-size: var(--font-size-sm);
+}
+
+.vp-doc .project-link {
+  display: inline-block;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--accent-text);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.vp-doc .project-link:hover {
+  background: var(--hover);
+}
