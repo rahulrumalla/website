@@ -26,6 +26,6 @@
     "**/node_modules": true,
     "docs/.vitepress/dist": true,
     "docs/.vitepress/cache": true,
-    "yarn.lock": true
+    "package-lock.json": true
   }
 }

@@ -8,10 +8,10 @@ Built with [VitePress](https://vitepress.dev) and deployed to GitHub Pages.
 
 ```bash
 # 1. Install dependencies
-yarn
+npm ci
 
 # 2. Start development server
-yarn docs:dev
+npm run docs:dev
 ```
 
 Visit http://localhost:5173
@@ -19,10 +19,10 @@ Visit http://localhost:5173
 ## Commands
 
 ```bash
-yarn docs:dev      # Start dev server with hot reload
-yarn docs:build    # Build for production
-yarn docs:preview  # Preview production build locally
-yarn docs:clean    # Clean build cache
+npm run docs:dev      # Start dev server with hot reload
+npm run docs:build    # Build for production
+npm run docs:preview  # Preview production build locally
+npm run docs:clean    # Clean build cache
 ```
 
 ## Project Structure
@@ -51,8 +51,8 @@ See [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) for details
 ## Tech Stack
 
 - **Framework:** VitePress v1.0.0-rc.20
-- **Package Manager:** Yarn v1.22.22
-- **Node Version:** 18+
+- **Package Manager:** npm
+- **Node Version:** 22+
 - **Hosting:** GitHub Pages
 - **CI/CD:** GitHub Actions
 

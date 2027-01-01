@@ -1,4 +1,4 @@
-// Saves the latest Substack posts for the Writing page. Run: yarn posts:update
+// Saves the latest Substack posts for the Writing page. Run: npm run posts:update
 // This runs on your computer rather than in the site build, because Substack
 // refuses requests from GitHub's servers.
 import { writeFileSync } from "node:fs";

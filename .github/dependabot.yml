@@ -1,21 +1,23 @@
+# Managed by rahulrumalla/standards. Change it there, not here.
 version: 2
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 7
-    groups:
-      actions:
-        patterns: ["*"]
-
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
+    # Wait out hijacked releases. Security updates are not delayed by this.
     cooldown:
       default-days: 7
     groups:
-      dependencies:
-        patterns: ["*"]
+      npm:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Wait out hijacked releases. Security updates are not delayed by this.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
