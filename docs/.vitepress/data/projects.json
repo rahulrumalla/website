@@ -1,0 +1,15 @@
+[
+  {
+    "id": "hire-eve",
+    "title": "Hire Eve, your AI shopping agent",
+    "year": "2027",
+    "kind": "Agentic payments demo with MPP and embedded wallets",
+    "description": "Tell Eve, a shopping agent, what present you want, and set her budget and when she has to ask you first. She buys review scores, buys the present and then gets paid her fee, over MPP on Tempo's test network. It runs on test money, and the shop, its products and ratings are made up.",
+    "links": [
+      {
+        "label": "Try Eve",
+        "url": "https://agentic-payments-app-production.up.railway.app"
+      }
+    ]
+  }
+]

@@ -8,6 +8,7 @@ import { h } from 'vue'
 // Import custom components
 import SpeakingList from './components/Speaking/SpeakingList.vue'
 import SubstackFeed from './components/Writing/SubstackFeed.vue'
+import ProjectList from './components/Projects/ProjectList.vue'
 import ContactSection from './components/Contact/ContactSection.vue'
 import CursorTrail from './components/CursorTrail.vue'
 import CursorToggle from './components/CursorToggle.vue'
@@ -24,6 +25,7 @@ export default {
     // Register custom components globally
     app.component('SpeakingList', SpeakingList)
     app.component('SubstackFeed', SubstackFeed)
+    app.component('ProjectList', ProjectList)
     app.component('ContactSection', ContactSection)
   }
 };
