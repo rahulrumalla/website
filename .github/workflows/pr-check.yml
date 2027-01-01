@@ -1,3 +1,4 @@
+# Kept only until branch rules require "CI passed" from ci.yml instead of "Build check".
 name: PR check
 
 # Uses pull_request, not pull_request_target, so code from forks never gets
@@ -28,6 +29,6 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: yarn install --frozen-lockfile --ignore-scripts
+        run: npm ci --ignore-scripts
       - name: Build with VitePress
-        run: yarn docs:build
+        run: npm run docs:build

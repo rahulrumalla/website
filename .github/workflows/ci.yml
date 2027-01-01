@@ -1,0 +1,38 @@
+# Managed by rahulrumalla/standards. Change it there, not here.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Nothing by default. Each job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    uses: rahulrumalla/standards/.github/workflows/node.yml@v1
+    permissions:
+      contents: read
+    with:
+      versions: '["22","26"]'
+
+  security:
+    uses: rahulrumalla/standards/.github/workflows/security.yml@v1
+    permissions:
+      contents: read
+
+  # The one check that branch rules require, whatever jobs come before it.
+  passed:
+    name: CI passed
+    if: always()
+    needs: [test, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
