@@ -1,0 +1,60 @@
+/* Rahul Rumalla design system. Copied from rahulrumalla/design-system tokens.css.
+   Change values there, not here. Two parts are left out of the copy: the font
+   import (config.mts loads the fonts) and the prefers-color-scheme block
+   (VitePress follows the system setting itself and sets .dark). */
+:root {
+  --bg: #f8f8f5;
+  --surface: #ffffff;
+  --ink: #1d1d1b;
+  --muted: #62625c;
+  --line: #e0e0d8;
+  --accent: #f2b705;
+  --accent-text: #7a5b00;
+  --on-accent: #1d1d1b;
+  --warning: #b0390c;
+  --accent-hover: #dca600;
+  --accent-pressed: #c49300;
+  --hover: #efefea;
+  --selected: #fcefc2;
+  --control-border: #85857d;
+  --success: #1d6b3f;
+  --danger: #b42335;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --space-12: 12px;
+  --control-sm: 28px;
+  --control-md: 36px;
+  --line-s: 1.5px;
+  --line-m: 2px;
+  --line-l: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --font-display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --font-sans: Inter, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", Consolas, monospace;
+}
+:root.dark {
+  --bg: #141412;
+  --surface: #20201d;
+  --ink: #ececea;
+  --muted: #a3a39c;
+  --line: #3a3a35;
+  --accent: #ffcc33;
+  --accent-text: #ffcc33;
+  --on-accent: #1d1d1b;
+  --warning: #ff8a5c;
+  --accent-hover: #ffd75c;
+  --accent-pressed: #e6b51f;
+  --hover: #2a2a26;
+  --selected: #3d3514;
+  --control-border: #77776f;
+  --success: #6fcf97;
+  --danger: #ff8089;
+}

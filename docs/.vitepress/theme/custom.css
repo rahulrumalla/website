@@ -1,140 +1,114 @@
-/* .vitepress/theme/custom.css */
+/* .vitepress/theme/custom.css
+   Colors, fonts, radii and shadows come from tokens.css. */
 :root {
-  /* --vp-c-brand: green;
-  --vp-c-brand-light: green; */
+  /* VitePress variables, mapped onto the design system */
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--bg);
+  --vp-c-bg-elv: var(--surface);
+  --vp-c-bg-soft: var(--surface);
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: var(--muted);
+  --vp-c-text-3: var(--muted);
+  --vp-c-divider: var(--line);
+  --vp-c-gutter: var(--line);
+  --vp-c-border: var(--control-border);
+  --vp-c-brand-1: var(--accent-text);
+  --vp-c-brand-2: var(--accent-text);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--selected);
+  --vp-c-default-soft: var(--hover);
+  --vp-nav-bg-color: var(--bg);
 
-  /* Color System */
-  --vp-c-bg: #f6f3ea;
-  --vp-c-brand-1: #d97a52;
-  --vp-c-brand-2: #e48f5c;
-  --vp-c-brand-3: #c46843; /* Darker for better contrast */
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-border: var(--accent);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-hover-bg: var(--accent-hover);
+  --vp-button-brand-hover-border: var(--accent-hover);
+  --vp-button-brand-hover-text: var(--on-accent);
+  --vp-button-brand-active-bg: var(--accent-pressed);
+  --vp-button-brand-active-border: var(--accent-pressed);
+  --vp-button-brand-active-text: var(--on-accent);
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-border: var(--accent-text);
+  --vp-button-alt-text: var(--accent-text);
+  --vp-button-alt-hover-bg: var(--hover);
+  --vp-button-alt-hover-border: var(--accent-text);
+  --vp-button-alt-hover-text: var(--accent-text);
+  --vp-button-alt-active-bg: var(--selected);
+  --vp-button-alt-active-border: var(--accent-text);
+  --vp-button-alt-active-text: var(--accent-text);
+
+  --vp-home-hero-name-color: var(--ink);
 
   /* Font Families */
-  --vp-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans",
-    "Helvetica Neue", sans-serif;
-  --vp-font-family-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono",
-    Consolas, "Courier New", monospace;
+  --vp-font-family-base: var(--font-sans);
+  --vp-font-family-mono: var(--font-mono);
 
-  /* Typography Scale (1.25x ratio) */
-  --font-size-xs: 0.8rem; /* 12.8px */
-  --font-size-sm: 0.875rem; /* 14px */
-  --font-size-base: 1rem; /* 16px */
-  --font-size-lg: 1.125rem; /* 18px */
-  --font-size-xl: 1.25rem; /* 20px */
-  --font-size-2xl: 1.5rem; /* 24px */
-  --font-size-3xl: 1.875rem; /* 30px */
-  --font-size-4xl: 2.25rem; /* 36px */
-  --font-size-5xl: 3rem; /* 48px */
+  /* Type scale, from the design system's text styles */
+  --font-size-xs: 0.8125rem; /* caption, 13px */
+  --font-size-sm: 0.875rem; /* small, 14px */
+  --font-size-base: 1rem; /* body, 16px */
+  --font-size-lg: 1.125rem; /* lead, 18px */
+  --font-size-xl: 1.25rem; /* subheading, 20px */
+  --font-size-2xl: 1.5rem; /* heading, 24px */
+  --font-size-3xl: 1.875rem; /* 30px, headings on small screens */
+  --font-size-4xl: 2.25rem; /* title, 36px */
+  --font-size-5xl: 3rem; /* hero, 48px */
 
   /* Line Heights */
-  --line-height-tight: 1.2;
-  --line-height-snug: 1.3;
+  --line-height-snug: 1.2;
   --line-height-normal: 1.6;
   --line-height-relaxed: 1.7;
-  --line-height-loose: 1.8;
 
   /* Letter Spacing */
   --letter-spacing-tight: -0.03em;
   --letter-spacing-snug: -0.02em;
   --letter-spacing-normal: 0;
-  --letter-spacing-wide: 0.01em;
-
-  /* Border Radius */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-
-  /* Shadow System */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 8px 10px -6px rgba(0, 0, 0, 0.1);
-  --shadow-warm: 0 4px 12px rgba(217, 122, 82, 0.15);
-
-  /* Background Pattern + Gradient */
-  --pattern-opacity: 0.3;
-  --gradient-opacity: 0.12;
 }
 
-.dark {
-  --vp-c-bg: #1e1e20;
-  --pattern-opacity: 0.2;
-  --gradient-opacity: 0.08;
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
-/* Background Geometric Network Pattern */
-body::before {
+/* Faint dot grid, home hero only */
+.VPHero {
+  position: relative;
+  isolation: isolate;
+}
+
+.VPHero::before {
   content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
-  opacity: var(--pattern-opacity);
+  opacity: 0.35;
   background-image: radial-gradient(
-    circle at 2px 2px,
-    var(--vp-c-brand-1) 1px,
+    circle at 1px 1px,
+    var(--accent) 1px,
     transparent 1px
   );
   background-size: 60px 60px;
-  background-position: 0 0, 30px 30px;
 }
 
-/* Background Gradient Mesh */
-body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: var(--gradient-opacity);
-  background: radial-gradient(
-      ellipse 800px 600px at 10% 20%,
-      var(--vp-c-brand-1) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 600px 800px at 90% 80%,
-      var(--vp-c-brand-2) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 700px 500px at 50% 50%,
-      var(--vp-c-brand-1) 0%,
-      transparent 60%
-    );
+/* Marigold highlight on a heading word. Ink behind it stays readable in light;
+   on a dark ground the word itself turns marigold. */
+.mark {
+  background: linear-gradient(transparent 62%, var(--accent) 62%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-.VPDoc,
-.VPHome,
-.VPNav,
-.VPFooter {
-  position: relative;
-  z-index: 1;
+.dark .mark {
+  background: none;
+  color: var(--accent);
 }
 
 .VPImage {
-  border-radius: 12px;
-  border: 3px solid var(--vp-c-bg);
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(217, 122, 82, 0.1);
-  transition: all 0.3s ease;
-}
-
-.VPImage:hover {
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(217, 122, 82, 0.25);
-}
-
-.dark .VPImage {
-  border-color: var(--vp-c-bg);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--bg);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Typography - Font Families */
@@ -145,18 +119,14 @@ h4,
 h5,
 h6,
 .VPHero .name,
-.VPHero .text,
+.VPHero .text {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Buttons use the reading font */
 .VPButton {
-  font-family: "Space Grotesk", var(--vp-font-family-base);
-  font-weight: 600;
-}
-
-.VPHero .name {
-  font-weight: 600;
-}
-
-/* Adjust h2/h3 for better hierarchy */
-h2 {
+  font-family: var(--font-sans);
   font-weight: 600;
 }
 
@@ -233,109 +203,6 @@ h3 {
   }
 }
 
-/* Homepage - Visual Refinement */
-
-.home-intro {
-  max-width: 900px;
-  margin: 4rem auto 6rem;
-  padding: 0 2rem;
-  font-size: var(--font-size-xl);
-  line-height: var(--line-height-loose);
-  color: var(--vp-c-text-1);
-  text-align: center;
-}
-
-.home-intro p {
-  margin-bottom: 1.5rem;
-}
-
-.home-intro p:last-child {
-  margin-bottom: 0;
-}
-
-.home-section {
-  max-width: 900px;
-  margin: 6rem auto;
-  padding: 0 2rem;
-}
-
-.home-section h2 {
-  font-size: var(--font-size-4xl);
-  margin-bottom: 2rem;
-  font-weight: 600;
-  color: var(--vp-c-text-1);
-  letter-spacing: var(--letter-spacing-snug);
-}
-
-.home-section ul {
-  list-style: none;
-  padding-left: 0;
-  margin: 1.5rem 0;
-}
-
-.home-section li {
-  margin-bottom: 1rem;
-  padding-left: 2rem;
-  position: relative;
-  line-height: var(--line-height-normal);
-}
-
-.home-section li::before {
-  content: "–";
-  position: absolute;
-  left: 0.5rem;
-  color: var(--vp-c-text-2);
-  font-weight: 500;
-}
-
-.home-section p {
-  margin: 1.25rem 0;
-  line-height: var(--line-height-relaxed);
-  font-size: var(--font-size-lg);
-}
-
-/* Speaking section links */
-.home-section a {
-  display: inline-block;
-  margin-right: 1.5rem;
-  color: var(--vp-c-brand-1);
-  text-decoration: none;
-  font-weight: 500;
-  transition: opacity 0.2s;
-}
-
-.home-section a:hover {
-  opacity: 0.8;
-}
-
-/* Selected Work Component Spacing */
-.home-section .selected-work {
-  margin-top: 2.5rem;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .home-intro {
-    padding: 0 1.5rem;
-    font-size: var(--font-size-lg);
-    margin: 3rem auto 4rem;
-  }
-
-  .home-section {
-    padding: 0 1.5rem;
-    margin: 4rem auto;
-  }
-
-  .home-section h2 {
-    font-size: var(--font-size-3xl);
-    margin-bottom: 1.5rem;
-  }
-
-  .home-section p {
-    font-size: var(--font-size-base);
-  }
-}
-
 /* Content page container */
 .content-page {
   max-width: 750px;
@@ -358,28 +225,20 @@ h3 {
 
 /* Current role emphasis */
 .company-section.current {
-  border: 2px solid var(--vp-c-brand-1);
-  box-shadow: var(--shadow-md), var(--shadow-warm);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 /* Role badge */
 .role-badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  margin-right: 0.5rem;
-  background: linear-gradient(
-    135deg,
-    var(--vp-c-brand-1) 0%,
-    var(--vp-c-brand-2) 100%
-  );
-  color: white;
-  border-radius: 12px;
+  padding: var(--space-4) var(--space-12);
+  margin-right: var(--space-8);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-lg);
   font-size: var(--font-size-xs);
   font-weight: 600;
-  font-family: "Space Grotesk", sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  box-shadow: var(--shadow-sm);
 }
 
 /* Role and years line */
@@ -389,26 +248,15 @@ h3 {
 
 /* Impact stats highlight */
 .stat-highlight {
-  display: inline-block;
-  font-size: var(--font-size-xl);
-  font-weight: 700;
-  color: var(--vp-c-brand-1);
-  font-family: "Space Grotesk", sans-serif;
-  background: linear-gradient(
-    135deg,
-    var(--vp-c-brand-1) 0%,
-    var(--vp-c-brand-2) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-weight: 600;
+  background: linear-gradient(transparent 62%, var(--selected) 62%);
 }
 
 /* Company section headings */
 .company-section h3 {
   margin-top: 0;
   margin-bottom: 0.75rem;
-  color: var(--vp-c-brand-3);
+  color: var(--ink);
 }
 
 /* Years indicator */
@@ -422,7 +270,7 @@ h3 {
   font-size: var(--font-size-xs);
   font-weight: 500;
   color: var(--vp-c-text-2);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-sans);
 }
 
 /* Previously heading size */
@@ -459,65 +307,31 @@ h3 {
   font-size: 4.5em;
   line-height: 0.85;
   margin: 0.05em 0.15em 0 0;
-  color: var(--vp-c-brand-1);
-  font-family: "Space Grotesk", sans-serif;
+  color: var(--accent-text);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
 /* Pull quote / callout */
 .callout-quote {
-  position: relative;
   margin: 3rem 0;
-  padding: 2rem 2rem 2rem 3rem;
-  background: linear-gradient(
-    135deg,
-    rgba(217, 122, 82, 0.08) 0%,
-    rgba(228, 143, 92, 0.04) 100%
-  );
-  border-left: 4px solid var(--vp-c-brand-1);
+  padding: var(--space-32);
+  background: var(--surface);
+  border-left: var(--line-l) solid var(--accent);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
   box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
   font-size: var(--font-size-xl);
-  font-style: italic;
   line-height: var(--line-height-relaxed);
-  color: var(--vp-c-brand-3);
-}
-
-.callout-quote::before {
-  content: '"';
-  position: absolute;
-  left: 0.5rem;
-  top: 0.5rem;
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--vp-c-brand-1);
-  opacity: 0.2;
-  font-family: Georgia, serif;
+  color: var(--ink);
 }
 
 /* Key term highlights */
 .key-term {
-  position: relative;
-  display: inline-block;
-  padding: 0.1em 0.4em;
-  background: linear-gradient(
-    135deg,
-    rgba(217, 122, 82, 0.15) 0%,
-    rgba(228, 143, 92, 0.1) 100%
-  );
+  padding: 0 0.25em;
+  background: var(--selected);
   border-radius: var(--radius-sm);
-  font-weight: 500;
-  color: var(--vp-c-brand-3);
-  transition: all 0.2s ease;
-}
-
-.key-term:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(217, 122, 82, 0.25) 0%,
-    rgba(228, 143, 92, 0.15) 100%
-  );
-  transform: translateY(-1px);
+  color: var(--ink);
 }
 
 /* Improved reading experience for content pages */
@@ -543,22 +357,6 @@ h3 {
   margin-bottom: 1.25rem;
 }
 
-/* Decorative section divider */
-.section-divider {
-  width: 60px;
-  height: 3px;
-  margin: 4rem auto;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--vp-c-brand-1) 20%,
-    var(--vp-c-brand-2) 50%,
-    var(--vp-c-brand-1) 80%,
-    transparent 100%
-  );
-  border-radius: 2px;
-}
-
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .content-page {
@@ -570,7 +368,7 @@ h3 {
   }
 
   .callout-quote {
-    padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+    padding: var(--space-24);
     font-size: var(--font-size-lg);
   }
 
@@ -579,89 +377,34 @@ h3 {
   }
 }
 
-/* ============================================
-   Navigation Link Animated Underline
-   ============================================ */
-
-/*
- * Technique: Pseudo-element (::after) approach
- * Why: Clean separation of concerns - the underline is purely decorative
- *      and doesn't affect the DOM or link structure. Allows smooth
- *      width animation without affecting text layout.
- */
-
+/* Navigation: the 3px accent underline on the current or hovered item */
 .VPNavBarMenuLink {
   position: relative;
-  cursor: pointer !important; /* Show pointer cursor on hover - !important overrides CursorTrail */
-  /* Keep VitePress defaults but add position context for pseudo-element */
+  cursor: pointer !important; /* !important overrides CursorTrail */
 }
 
-/* Ensure child elements (span) inherit the pointer cursor */
 .VPNavBarMenuLink span {
   cursor: pointer !important;
+}
+
+.VPNavBar .VPNavBarMenuLink.active,
+.VPNavBar .VPNavBarMenuLink:hover {
+  color: var(--ink);
 }
 
 .VPNavBarMenuLink::after {
   content: "";
   position: absolute;
-  bottom: 0; /* Gap from text: 2px below the link baseline */
+  bottom: 0;
   left: 0;
-  width: 0; /* Starting state: hidden */
-  height: 3px; /* Underline thickness */
-  background-color: var(--vp-c-brand-1); /* Primary brand color #d97a52 */
-  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1); /* Smooth ease-in-out */
+  width: 0;
+  height: 3px;
+  background-color: var(--accent);
+  transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Hover state: Animate underline from left to right */
-.VPNavBarMenuLink:hover::after {
-  width: 100%;
-}
-
-/* Focus state: Same as hover for keyboard navigation accessibility */
-.VPNavBarMenuLink:focus-visible::after {
-  width: 100%;
-}
-
-/* Active/current page: Underline always visible */
+.VPNavBarMenuLink:hover::after,
+.VPNavBarMenuLink:focus-visible::after,
 .VPNavBarMenuLink.active::after {
   width: 100%;
-}
-
-/*
- * CUSTOMIZATION GUIDE:
- *
- * Animation Duration:
- *   - Faster: transition: width 200ms ...
- *   - Slower: transition: width 400ms ...
- *
- * Easing Options:
- *   - Linear: cubic-bezier(0, 0, 1, 1)
- *   - Ease-in-out (default): cubic-bezier(0.4, 0, 0.2, 1)
- *   - Bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55)
- *   - Sharp: cubic-bezier(0.4, 0, 0.6, 1)
- *
- * Colors:
- *   - Secondary brand: var(--vp-c-brand-2) or #e48f5c
- *   - Darker brand: var(--vp-c-brand-3) or #c46843
- *   - Custom: any hex/rgb value
- *
- * Thickness:
- *   - Thinner: height: 1px
- *   - Thicker: height: 3px
- *
- * Gap from text:
- *   - Closer: bottom: -1px
- *   - Further: bottom: -4px
- *
- * Animation direction (right to left):
- *   - Change: left: 0; to right: 0;
- *   - The width will expand from right edge instead
- */
-
-/* Dark mode optimization (if using dark mode toggle) */
-.dark .VPNavBarMenuLink::after {
-  /* Brand color works well on dark backgrounds, but can customize if needed */
-  background-color: var(
-    --vp-c-brand-2
-  ); /* Slightly lighter for better contrast */
 }
