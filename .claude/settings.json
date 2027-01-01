@@ -17,7 +17,9 @@
       "Bash(gh auth token*)",
       "Bash(gh auth refresh*)",
       "Bash(gh variable *)",
-      "Bash(gh workflow *)"
+      "Bash(gh workflow *)",
+      "Bash(pass-cli *)",
+      "Bash(*/pass-cli *)"
     ],
     "ask": [
       "Edit(.github/**)",
