@@ -88,14 +88,23 @@ function toggleCursor() {
 }
 
 .toggle-button:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-bg);
+  color: var(--ink);
+  background: var(--hover);
 }
 
 .toggle-button.active {
-  color: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
+  color: var(--ink);
+  border-color: var(--control-border);
+}
+
+.toggle-button svg {
+  stroke-width: var(--line-s);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toggle-button svg * {
+  vector-effect: non-scaling-stroke;
 }
 
 /* Hide on mobile/tablet since cursor effect is disabled there anyway */

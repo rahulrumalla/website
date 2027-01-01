@@ -133,8 +133,8 @@ const getVideoTypeName = (type) => {
               :aria-label="`Go to ${talk.title} on ${getVideoTypeName(talk.videoType)}`"
             >
               <!-- External Link Icon (Top Right) -->
-              <svg class="external-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+              <svg class="external-link-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path vector-effect="non-scaling-stroke" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
               </svg>
 
               <!-- Center Icon & Play Button -->
@@ -213,14 +213,14 @@ const getVideoTypeName = (type) => {
 }
 
 .tag-filter:hover {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
+  background: var(--hover);
+  color: var(--ink);
 }
 
 .tag-filter.active {
-  background: var(--vp-c-brand-1);
-  color: white;
-  border-color: var(--vp-c-brand-1);
+  background: var(--selected);
+  color: var(--ink);
+  border-color: var(--accent-text);
 }
 
 .video {
@@ -229,10 +229,8 @@ const getVideoTypeName = (type) => {
   padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
-  border-radius: 12px;
-  box-shadow:
-    var(--shadow-lg),
-    0 0 0 1px rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .video iframe {
@@ -255,13 +253,9 @@ const getVideoTypeName = (type) => {
   padding-bottom: 56.25%; /* 16:9 aspect ratio */
   height: 0;
   overflow: hidden;
-  border-radius: 12px;
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 0, 0, 0.05);
-  background: linear-gradient(
-    135deg,
-    rgba(217, 122, 82, 0.1) 0%,
-    rgba(228, 143, 92, 0.05) 100%
-  );
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
 }
 
 /* Link fills entire card */
@@ -292,9 +286,10 @@ const getVideoTypeName = (type) => {
   z-index: 3;
   width: 20px;
   height: 20px;
-  color: white;
-  opacity: 0.8;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  color: var(--muted);
+  stroke-width: var(--line-s);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Center Icon & Play Button */
@@ -325,7 +320,7 @@ const getVideoTypeName = (type) => {
   transform: translate(-50%, -50%);
   width: 72px;
   height: 72px;
-  background: var(--vp-c-brand-1);
+  background: var(--accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -336,7 +331,7 @@ const getVideoTypeName = (type) => {
 .play-icon {
   width: 28px;
   height: 28px;
-  color: white;
+  color: var(--on-accent);
   margin-left: 3px; /* Visual centering */
 }
 
@@ -349,19 +344,9 @@ const getVideoTypeName = (type) => {
   z-index: 3;
   font-size: 1rem;
   font-weight: 600;
-  color: white;
-  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  font-family: var(--font-sans);
   white-space: nowrap;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* Dark Mode */
-.dark .external-video-card {
-  background: linear-gradient(
-    135deg,
-    rgba(217, 122, 82, 0.08) 0%,
-    rgba(228, 143, 92, 0.03) 100%
-  );
 }
 
 /* Responsive */
@@ -402,8 +387,8 @@ const getVideoTypeName = (type) => {
 
 /* Focus state for accessibility */
 .video-card-link:focus-visible {
-  outline: 3px solid var(--vp-c-brand-1);
-  outline-offset: 4px;
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
 }
 
 .tags {

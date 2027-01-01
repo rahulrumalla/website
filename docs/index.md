@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: "Rahul Rumalla"
-  text: "Building systems people can truly own"
+  text: 'Building systems people can <span class="mark">truly own</span>'
   tagline: "I’ve spent my career building systems that people can truly own and trust. My work spans self-custody, financial infrastructure, and large-scale platforms that shape how value moves, is governed, and is created.
 
 

@@ -25,7 +25,7 @@ export default defineConfig({
       "link",
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600&family=Inter:wght@400;500;600&display=swap",
       },
     ],
     [
@@ -58,6 +58,7 @@ export default defineConfig({
       { text: "Home", link: "/" },
       { text: "About", link: "/about" },
       { text: "Current focus", link: "/now" },
+      { text: "Projects", link: "/projects" },
       { text: "Writing", link: "/writing" },
       { text: "Speaking", link: "/speaking" },
       { text: "Contact", link: "/contact" },

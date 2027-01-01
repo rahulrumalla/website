@@ -29,7 +29,22 @@ onMounted(() => {
 
   const particles = [];
   const particleCount = 15;
-  const colors = ['#d97a52', '#e48f5c', '#c46843', '#f4a261'];
+  // Canvas can't use var(), so read the tokens and re-read on theme change
+  let colors = [];
+  let dot = '';
+  const readColors = () => {
+    const css = getComputedStyle(document.documentElement);
+    dot = css.getPropertyValue('--accent').trim();
+    colors = ['--accent', '--accent-hover', '--accent-pressed'].map((name) =>
+      css.getPropertyValue(name).trim()
+    );
+  };
+  readColors();
+  const themeObserver = new MutationObserver(readColors);
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  });
 
   class Particle {
     constructor(x, y) {
@@ -101,13 +116,14 @@ onMounted(() => {
       // Draw custom cursor dot at mouse position
       if (mouseX > 0 || mouseY > 0) {
         ctx.save();
-        ctx.fillStyle = '#d97a52';
+        ctx.fillStyle = dot;
         ctx.beginPath();
         ctx.arc(mouseX, mouseY, 6, 0, Math.PI * 2);
         ctx.fill();
 
         // Add a subtle glow
-        ctx.strokeStyle = 'rgba(217, 122, 82, 0.5)';
+        ctx.globalAlpha = 0.5;
+        ctx.strokeStyle = dot;
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(mouseX, mouseY, 8, 0, Math.PI * 2);
@@ -151,6 +167,7 @@ onMounted(() => {
     window.removeEventListener('mousemove', handleMouseMove);
     window.removeEventListener('resize', handleResize);
     window.removeEventListener('cursor-trail-toggle', handleToggle);
+    themeObserver.disconnect();
     if (animationId) {
       cancelAnimationFrame(animationId);
     }
