@@ -1,7 +1,7 @@
 // .vitepress/theme/index.js
 // import DefaultTheme from "vitepress/theme";
 import DefaultTheme from 'vitepress/theme-without-fonts'
-import "./tokens.css";
+import "@rahulrumalla/design-system/tokens.css";
 import "./custom.css";
 import { h } from 'vue'
 

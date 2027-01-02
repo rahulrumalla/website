@@ -4,6 +4,7 @@
     "name": "Rahul Rumalla"
   },
   "devDependencies": {
+    "@rahulrumalla/design-system": "github:rahulrumalla/design-system#v1.0.0",
     "@types/node": "^26.6.12",
     "vitepress": "^1.6.4"
   },
