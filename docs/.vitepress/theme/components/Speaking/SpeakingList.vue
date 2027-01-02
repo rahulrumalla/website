@@ -204,11 +204,10 @@ const getVideoTypeName = (type) => {
 .tag-filter {
   padding: 0.5rem 1rem;
   border: 1px solid var(--vp-c-divider);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--vp-c-bg);
   color: var(--vp-c-text-2);
   cursor: pointer !important; /* !important overrides CursorTrail */
-  transition: all 0.2s;
   font-size: var(--font-size-sm);
 }
 

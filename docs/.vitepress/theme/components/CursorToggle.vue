@@ -81,9 +81,8 @@ function toggleCursor() {
   height: 36px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  transition: all 0.2s ease;
   color: var(--vp-c-text-2);
 }
 
