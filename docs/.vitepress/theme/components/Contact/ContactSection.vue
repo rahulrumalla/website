@@ -36,7 +36,7 @@
 .contact-block {
   padding: 2rem;
   border: 1px solid var(--vp-c-divider);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background: var(--vp-c-bg-soft);
   box-shadow: var(--shadow-sm);
   text-align: center;
@@ -62,10 +62,9 @@
   background: var(--accent);
   color: var(--on-accent);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-weight: 600;
   font-size: var(--font-size-sm);
-  transition: background-color 0.2s;
 }
 
 .contact-button:hover {

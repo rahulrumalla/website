@@ -48,7 +48,6 @@
   font-size: var(--font-size-xl);
   line-height: 28px;
   letter-spacing: var(--letter-spacing-normal);
-  transition: color 0.2s;
 }
 
 .entry-summary:hover .entry-title,
@@ -64,9 +63,7 @@
   stroke-width: var(--line-s);
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition:
-    transform 0.2s,
-    color 0.2s;
+  transition: transform var(--motion-time) var(--motion-ease);
 }
 
 .chevron path {
@@ -113,10 +110,9 @@
 .entry-link {
   padding: 0.5rem 1rem;
   border: 1px solid var(--accent-text);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   color: var(--accent-text);
   text-decoration: none;
-  transition: all 0.2s;
   font-size: var(--font-size-sm);
   cursor: pointer !important;
 }
@@ -128,5 +124,11 @@
 @media (max-width: 768px) {
   .entry-title {
     font-size: var(--font-size-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
   }
 }

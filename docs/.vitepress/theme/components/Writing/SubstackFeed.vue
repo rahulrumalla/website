@@ -114,10 +114,9 @@ const formatDate = (isoDate) =>
   background: var(--accent);
   color: var(--on-accent);
   text-decoration: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   font-weight: 600;
   font-size: var(--font-size-base);
-  transition: background-color 0.2s;
 }
 
 .button:hover {
